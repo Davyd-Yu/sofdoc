@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Allianz Insurance CRM</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #005A9C; color: white; }
+.btn { 
+        padding: 6px 12px; 
+        text-decoration: none; 
+        border-radius: 4px; 
+        color: white; 
+        display: inline-block; 
+        margin: 2px 4px;  
+    }        .btn-add { background-color: #28a745; margin-bottom: 10px; display: inline-block; }
+        .btn-edit { background-color: #ffc107; color: black; }
+        .btn-delete { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h2>Система управління страховими полісами (Allianz)</h2>
+    <a href="/add" class="btn btn-add">Додати новий поліс</a>
+    <table>
+        <tr>
+            <th>ID</th><th>Клієнт</th><th>Вік</th><th>Країна ризику</th><th>Стан здоров'я</th><th>Базова ціна ($)</th><th>Дії</th>
+        </tr>
+        {% for p in policies %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.client_name }}</td>
+            <td>{{ p.age }}</td>
+            <td>{{ p.country }}</td>
+            <td>{{ p.health_status }}</td>
+            <td>{{ p.base_price }}</td>
+            <td>
+                <a href="/edit/{{ p.id }}" class="btn btn-edit">Редагувати</a>
+                <a href="/delete/{{ p.id }}" class="btn btn-delete" onclick="return confirm('Видалити?')">Видалити</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
