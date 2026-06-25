@@ -1,0 +1,14 @@
+{
+    "dataset_path": "police_incidents.csv",
+    "output_method": "console",
+    "file_output_path": "output_data.txt",
+    "kafka_config": {
+        "bootstrap_servers": "localhost:9092",
+        "topic": "police-data"
+    },
+    "redis_config": {
+        "host": "localhost",
+        "port": 6379,
+        "db": 0
+    }
+}
