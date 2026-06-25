@@ -2,16 +2,13 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from src.dal.models import InsurancePolicyModel
 
-# Підключаємося до нашої бази даних
 engine = create_engine("sqlite:///insurance.db")
 Session = sessionmaker(bind=engine)
 session = Session()
 
-# Отримуємо загальну кількість рядків
 count = session.query(InsurancePolicyModel).count()
 print(f"Загальна кількість записів у базі даних: {count}")
 
-# Виводимо перші 10 записів для перевірки
 print("\nПерші 10 записів у таблиці:")
 policies = session.query(InsurancePolicyModel).limit(10).all()
 

@@ -31,3 +31,39 @@ class DataAccessORM(IDataAccess):
             session.add(policy)
         session.commit()
         session.close()
+
+    def get_all(self):
+        session = self.Session()
+        data = session.query(InsurancePolicyModel).all()
+        session.close()
+        return data
+
+    def get_by_id(self, policy_id: int):
+        session = self.Session()
+        policy = session.query(InsurancePolicyModel).filter_by(id=policy_id).first()
+        session.close()
+        return policy
+
+    def add_policy(self, data: dict):
+        session = self.Session()
+        new_policy = InsurancePolicyModel(**data)
+        session.add(new_policy)
+        session.commit()
+        session.close()
+
+    def update_policy(self, policy_id: int, data: dict):
+        session = self.Session()
+        policy = session.query(InsurancePolicyModel).filter_by(id=policy_id).first()
+        if policy:
+            for key, value in data.items():
+                setattr(policy, key, value)
+            session.commit()
+        session.close()
+
+    def delete_policy(self, policy_id: int):
+        session = self.Session()
+        policy = session.query(InsurancePolicyModel).filter_by(id=policy_id).first()
+        if policy:
+            session.delete(policy)
+            session.commit()
+        session.close()
